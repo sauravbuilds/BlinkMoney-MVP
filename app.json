@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "BlinkMoney",
+    "slug": "blinkmoney-mvp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F2318"
+      }
+    }
+  }
+}
