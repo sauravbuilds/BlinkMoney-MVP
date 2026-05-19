@@ -4,6 +4,8 @@ A fully navigable frontend prototype of a redesigned BlinkMoney app, built with 
 
 No backend. No auth. No real payments. All data is mocked. Every screen is navigable.
 
+Product teardown deck: [BlinkMoney Product Teardown](https://docs.google.com/presentation/d/14P6eyqAWQ1sY6-d1ct6YHQMcHDrjjeT-/edit?usp=sharing&ouid=112442343724317804207&rtpof=true&sd=true)
+
 ---
 
 ## What This Is
