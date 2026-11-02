@@ -25,7 +25,11 @@ There are two ways to try the MVP. Pick whichever suits you.
 
 ### Option 1: Open It In Your Browser (No Install)
 
-Open [BlinkMoney-Phone.html](BlinkMoney-Phone.html) in any modern browser (Chrome, Edge, Safari, Firefox). No Node.js, Expo or Expo Go needed.
+**Live link: https://sauravbuilds.github.io/BlinkMoney-MVP/**
+
+Open it in any modern browser (Chrome, Edge, Safari, Firefox) and share it with anyone. No Node.js, Expo or Expo Go needed.
+
+You can also download [BlinkMoney-Phone.html](BlinkMoney-Phone.html) and open it directly from your computer.
 
 - On a laptop or desktop, the app appears inside a phone frame. Click to tap, scroll with the mouse wheel or drag.
 - On a phone, open the same file and the app fills the screen.
@@ -224,6 +228,7 @@ The AMFI disclaimer appears on investment/return-related screens:
 BlinkMoney-MVP/
 ├── App.js
 ├── BlinkMoney-Phone.html
+├── index.html
 ├── index.js
 ├── app.json
 ├── babel.config.js

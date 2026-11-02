@@ -45,6 +45,8 @@ const out = template
   .replace('/*__SHIM__*/', () => safe(shim))
   .replace('/*__APP__*/', () => safe(compiled));
 
-const target = path.join(root, 'BlinkMoney-Phone.html');
-fs.writeFileSync(target, out);
-console.log(`Wrote ${path.relative(root, target)} (${(out.length / 1024).toFixed(0)} KB)`);
+// index.html lets GitHub Pages serve the app at the bare site URL.
+for (const name of ['BlinkMoney-Phone.html', 'index.html']) {
+  fs.writeFileSync(path.join(root, name), out);
+  console.log(`Wrote ${name} (${(out.length / 1024).toFixed(0)} KB)`);
+}
