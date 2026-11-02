@@ -21,19 +21,41 @@ This MVP reimagines the app from scratch based on UX, compliance, engagement, co
 
 ## How To Run The App
 
-### Prerequisites
+There are two ways to try the MVP. Pick whichever suits you.
+
+### Option 1: Open It In Your Browser (No Install)
+
+Open [BlinkMoney-Phone.html](BlinkMoney-Phone.html) in any modern browser (Chrome, Edge, Safari, Firefox). No Node.js, Expo or Expo Go needed.
+
+- On a laptop or desktop, the app appears inside a phone frame. Click to tap, scroll with the mouse wheel or drag.
+- On a phone, open the same file and the app fills the screen.
+- The bar at the bottom of the phone frame works as the Android back gesture. There are also Back and Restart buttons beside it.
+- It runs the same `App.js` as the Expo app, so screens, flows and mock data are identical.
+- It needs an internet connection to load React and the Roboto font.
+
+If you change `App.js`, rebuild the HTML with:
+
+```bash
+node web/build.js
+```
+
+### Option 2: Run It With Expo Go
+
+Use this to run the real React Native app on your phone.
+
+#### Prerequisites
 
 - Node.js 18 or above
 - Expo Go app installed on your phone
 - Phone and laptop on the same Wi-Fi network
 
-### Install Dependencies
+#### Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Run On Phone With Expo Go
+#### Run On Phone With Expo Go
 
 ```bash
 npx expo start
@@ -46,7 +68,7 @@ Then scan the QR code:
 
 If Expo says port `8081` is already being used and asks to use another port, choose `yes`.
 
-### If The QR Code Does Not Connect
+#### If The QR Code Does Not Connect
 
 Use tunnel mode:
 
@@ -56,7 +78,7 @@ npx expo start --tunnel
 
 Then scan the new QR code.
 
-### Android Emulator Or iOS Simulator
+#### Android Emulator Or iOS Simulator
 
 Only use these if you already have an emulator/simulator set up:
 
@@ -84,7 +106,7 @@ npx expo start
 
 and scan the QR code in Expo Go.
 
-### Do Not Run Web
+#### Do Not Run Web
 
 This project is configured as a mobile Expo app. Do not run:
 
@@ -201,11 +223,16 @@ The AMFI disclaimer appears on investment/return-related screens:
 ```text
 BlinkMoney-MVP/
 ├── App.js
+├── BlinkMoney-Phone.html
 ├── index.js
 ├── app.json
 ├── babel.config.js
 ├── package.json
 ├── package-lock.json
+├── web/
+│   ├── build.js
+│   ├── rn-shim.js
+│   └── template.html
 └── assets/
     └── icons/
         ├── home.png

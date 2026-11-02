@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlinkMoney Phone Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #E9E4D6;
+    --page-ink: #152B1D;
+    --page-muted: #5d6b61;
+    --panel: #F7F3EA;
+    --line: #D9DEC9;
+    --accent: #76B947;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #14201A; --page-ink: #EDEFE6; --page-muted: #9db0a3; --panel: #1b2b22; --line: #2d4136; }
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--page); color: var(--page-ink);
+    font-family: Roboto, system-ui, "Segoe UI", sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 56px; overflow: hidden;
+  }
+
+  /* side panel (desktop only) */
+  .panel { width: 280px; flex-shrink: 0; }
+  .panel h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.3px; }
+  .panel .tag { color: var(--page-muted); font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+  .panel h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--page-muted); margin: 22px 0 8px; font-weight: 700; }
+  .panel ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+  .btns { display: flex; gap: 8px; }
+  .btns button {
+    font: inherit; font-size: 14px; font-weight: 500; padding: 9px 14px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--page-ink);
+  }
+  .btns button:hover { border-color: var(--accent); }
+  .note { font-size: 12px; color: var(--page-muted); line-height: 1.5; margin-top: 22px; }
+
+  /* device */
+  .wrap { position: relative; flex-shrink: 0; }
+  .device {
+    position: absolute; left: 0; top: 0; transform-origin: 0 0;
+    width: 418px; height: 872px; padding: 14px; box-sizing: border-box; border-radius: 58px;
+    background: #0c0d0e;
+    box-shadow: 0 0 0 2px #2a2c2e, 0 30px 70px rgba(10,20,14,.35), inset 0 0 0 2px #1a1b1c;
+  }
+  #phone-screen {
+    position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+    background: #F7F3EA; display: flex; flex-direction: column;
+    user-select: none; -webkit-user-select: none; font-family: Roboto, system-ui, sans-serif;
+  }
+  #root { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  #statusbar {
+    position: absolute; left: 0; right: 0; top: 0; height: 32px; z-index: 5; pointer-events: none;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 26px; box-sizing: border-box;
+    color: #152B1D; font-size: 13px; font-weight: 500;
+  }
+  #statusbar .icons { display: flex; gap: 6px; align-items: center; }
+  .hole { position: absolute; top: 10px; left: 50%; width: 12px; height: 12px; margin-left: -6px; background: #0c0d0e; border-radius: 50%; z-index: 6; }
+  .pill {
+    position: absolute; left: 50%; bottom: 0; width: 160px; height: 26px; margin-left: -80px; z-index: 60;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .pill i { display: block; width: 118px; height: 4px; border-radius: 2px; background: #152B1D; opacity: .5; }
+  #modal-root { position: absolute; left: 0; right: 0; bottom: 0; top: 32px; pointer-events: none; z-index: 40; }
+  #modal-root > * { pointer-events: auto; }
+  #share-root { position: absolute; inset: 0; z-index: 70; pointer-events: none; }
+  #share-root > * { pointer-events: auto; }
+
+  /* RN-ish bits */
+  .rn-scroll { scrollbar-width: none; }
+  .rn-scroll::-webkit-scrollbar { display: none; }
+  .rn-input::placeholder { color: var(--ph); opacity: 1; }
+  .rn-input { user-select: text; -webkit-user-select: text; }
+  @keyframes rnfade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* share sheet */
+  .share-shade { position: absolute; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; animation: rnfade .15s ease; }
+  .share-sheet { width: 100%; background: #fff; border-radius: 20px 20px 0 0; padding: 18px 16px 34px; box-sizing: border-box; color: #152B1D; }
+  .share-title { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+  .share-msg { font-size: 13px; line-height: 1.5; color: #69786E; background: #F0EBDD; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+  .share-row { display: flex; gap: 8px; }
+  .share-row button { flex: 1; height: 42px; border-radius: 10px; border: 1px solid #D9DEC9; background: #fff; color: #152B1D; font: 600 14px Roboto, system-ui, sans-serif; cursor: pointer; }
+  .share-row button:first-child { background: #76B947; border-color: #76B947; }
+
+  /* real phones: drop the frame and fill the screen */
+  html.full body { display: block; overflow: hidden; }
+  html.full .panel, html.full #statusbar, html.full .hole, html.full .pill { display: none; }
+  html.full .wrap { width: 100vw !important; height: 100vh !important; height: 100dvh !important; }
+  html.full .device { position: static; transform: none !important; width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; background: none; }
+  html.full #phone-screen { width: 100%; height: 100%; border-radius: 0; }
+  html.full #modal-root { top: 0; }
+  @media (max-width: 1000px) { .panel { display: none; } }
+</style>
+</head>
+<body>
+  <aside class="panel">
+    <h1>BlinkMoney</h1>
+    <p class="tag">Interactive phone preview of the Expo / React Native MVP. Same screens, same flows, same mock data.</p>
+    <div class="btns">
+      <button id="btn-back" title="Same as the Android back button">&#9665; Back</button>
+      <button id="btn-restart">&#8635; Restart app</button>
+    </div>
+    <h2>How to use it</h2>
+    <ul>
+      <li>Click to tap. Scroll with the wheel or drag with the mouse.</li>
+      <li>Bottom tabs: Home, Save, Borrow, Rewards.</li>
+      <li>Tap the <b>SS</b> avatar (Home) for Profile, KYC and settings.</li>
+      <li>Each tab has demo toggles at the top to switch user states.</li>
+      <li>The bar at the bottom of the phone is the Android back gesture.</li>
+    </ul>
+    <p class="note">Frontend prototype only. No backend, no auth, no real payments. All data is mocked.</p>
+  </aside>
+
+  <div class="wrap" id="wrap">
+    <div class="device" id="device">
+      <div id="phone-screen">
+        <div id="statusbar">
+          <span id="clock">9:41</span>
+          <span class="icons">
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="#152B1D"><path d="M8 11.5 0.5 3.6a10.6 10.6 0 0 1 15 0z"/></svg>
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="#152B1D"><path d="M14 0v12H0z"/></svg>
+            <svg width="22" height="12" viewBox="0 0 22 12"><rect x="0.5" y="0.5" width="19" height="11" rx="3" fill="none" stroke="#152B1D"/><rect x="2" y="2" width="13" height="8" rx="1.5" fill="#152B1D"/><rect x="20.5" y="4" width="1.5" height="4" rx=".7" fill="#152B1D"/></svg>
+          </span>
+        </div>
+        <div class="hole"></div>
+        <div id="root"></div>
+        <div id="modal-root"></div>
+        <div id="share-root"></div>
+        <div class="pill" id="pill" title="Back"><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Real phones (narrow screens) get the app full-screen; everything else gets the phone frame.
+    // Force either with ?mode=frame or ?mode=full.
+    (function () {
+      var m = /[?&]mode=(frame|full)/.exec(location.search);
+      window.__FULL = m ? m[1] === 'full' : window.innerWidth <= 520;
+      if (!m) {
+        window.addEventListener('resize', function () {
+          if ((window.innerWidth <= 520) !== window.__FULL) location.reload();
+        });
+      }
+    })();
+    document.documentElement.classList.toggle('full', window.__FULL);
+  </script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script>/*__SHIM__*/</script>
+  <script>/*__APP__*/</script>
+  <script>
+    (function () {
+      var root = ReactDOM.createRoot(document.getElementById('root'));
+      var run = 0;
+      function mount() {
+        run += 1;
+        root.render(React.createElement(React.Fragment, { key: run }, React.createElement(window.__App)));
+      }
+      mount();
+      document.getElementById('btn-restart').onclick = mount;
+      var back = function () { window.RN.BackHandler.press(); };
+      document.getElementById('btn-back').onclick = back;
+      document.getElementById('pill').onclick = back;
+
+      function fit() {
+        var wrap = document.getElementById('wrap');
+        if (window.__FULL) { window.__phoneScale = 1; return; }
+        var availH = window.innerHeight - 24;
+        var availW = window.innerWidth - (window.innerWidth > 1000 ? 380 : 0) - 24;
+        var s = Math.min(1, availH / 872, availW / 418);
+        window.__phoneScale = s;
+        document.getElementById('device').style.transform = 'scale(' + s + ')';
+        wrap.style.width = 418 * s + 'px';
+        wrap.style.height = 872 * s + 'px';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      function tick() {
+        var d = new Date();
+        var m = d.getMinutes();
+        document.getElementById('clock').textContent = ((d.getHours() % 12) || 12) + ':' + (m < 10 ? '0' : '') + m;
+      }
+      tick();
+      setInterval(tick, 20000);
+    })();
+  </script>
+</body>
+</html>
